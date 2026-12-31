@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, password TEXT NOT NULL,
+ name TEXT, education TEXT DEFAULT '', skills TEXT DEFAULT '', experience TEXT DEFAULT 'Fresher', language TEXT DEFAULT 'English');
+CREATE TABLE IF NOT EXISTS interviews(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id),
+ job TEXT, level TEXT, topic TEXT, turns TEXT, report TEXT, total INTEGER, created TEXT DEFAULT CURRENT_TIMESTAMP);
